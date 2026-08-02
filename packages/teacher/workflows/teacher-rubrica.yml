@@ -1,0 +1,44 @@
+schemaVersion: "1"
+name: teacher:rubrica
+description: Gestiona rúbricas de evaluación (crear, listar, eliminar o generar con asistencia LLM).
+usage: /teacher:rubrica --accion <crear|listar|eliminar|generar-asistida|exportar-md> --asignatura-id <id> [...] [--max-tokens-salida <N>]
+category: evaluacion
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - accion
+    - asignaturaId
+  properties:
+    accion:
+      type: string
+      maxLength: 32
+    asignaturaId:
+      type: string
+      minLength: 1
+      maxLength: 64
+    id:
+      type: string
+      minLength: 1
+      maxLength: 64
+    ficheroYaml:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    descripcion:
+      type: string
+      minLength: 1
+      maxLength: 2048
+    maxTokensSalida:
+      type: number
+      default: 131072
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.rubrica
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

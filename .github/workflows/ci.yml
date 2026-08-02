@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificacion:
+    name: Lint, tipos, tests y producto
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Configurar pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Configurar Node 22
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Recompilar binarios nativos
+        run: pnpm run rebuild:native
+
+      - name: Política HTTP (sin undici directo)
+        run: ./scripts/check-undici.sh
+
+      - name: Sin docs internas ni dependabot
+        run: ./scripts/check-doc-refs.sh
+
+      - name: Checklist de producto público
+        run: ./scripts/check-oss-ready.sh
+
+      - name: Lint (biome)
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Tests
+        run: pnpm test
+
+      - name: Cobertura con umbral (paquetes críticos)
+        run: |
+          pnpm --filter @uni-686f6c61/teacher-kb exec vitest run --coverage
+          pnpm --filter @uni-686f6c61/teacher exec vitest run --coverage
+
+      - name: Auditoría de dependencias
+        # moderate en CI; critical bloquearía releases por ruidos de transitive
+        run: pnpm audit --audit-level=high

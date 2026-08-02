@@ -1,0 +1,33 @@
+schemaVersion: "1"
+name: teacher:exportar
+description: Exporta un artefacto del curso (ejercicio, rúbrica, evaluación, etc.) a Markdown o LaTeX.
+usage: /teacher:exportar --artefactoPath <ruta.json> --formato <md|latex> [--output <ruta>]
+category: export
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - artefactoPath
+    - formato
+  properties:
+    artefactoPath:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    formato:
+      type: string
+      maxLength: 8
+    outputPath:
+      type: string
+      minLength: 1
+      maxLength: 4096
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.exportar
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

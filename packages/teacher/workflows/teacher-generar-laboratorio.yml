@@ -1,0 +1,39 @@
+schemaVersion: "1"
+name: teacher:generar-laboratorio
+description: Genera una guía de laboratorio original, completa y reproducible para un tema.
+usage: /teacher:generar-laboratorio "<tema>" --asignatura-id <id> [--output-dir <dir>]
+category: generacion
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - tema
+    - asignaturaId
+  properties:
+    tema:
+      type: string
+      minLength: 1
+      maxLength: 200
+    asignaturaId:
+      type: string
+      minLength: 1
+      maxLength: 64
+    outputDir:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    maxTokensSalida:
+      type: number
+      default: 131072
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.generarLaboratorio
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples:
+  - description: Generar un laboratorio de un tema.
+    command: /teacher:generar-laboratorio "Tema 1" --asignatura-id ia-101 --output-dir out/lab-01

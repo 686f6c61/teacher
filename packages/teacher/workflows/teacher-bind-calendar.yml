@@ -1,0 +1,25 @@
+schemaVersion: "1"
+name: teacher:bind-calendar
+description: Vincula sesiones del calendario a temas del curso.
+usage: /teacher:bind-calendar <calendario.yml|ics>
+category: ingesta
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - ruta
+  properties:
+    ruta:
+      type: string
+      minLength: 1
+      maxLength: 4096
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.bindCalendar
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

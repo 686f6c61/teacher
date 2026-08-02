@@ -1,0 +1,24 @@
+artefacto: rubrica-evaluacion
+version: 1
+criterios:
+  - id: criterios-atomicos
+    descripcion: Cada criterio evalúa una sola cosa observable
+    peso: 30
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: pesos-coherentes
+    descripcion: Los pesos suman 100 y reflejan la importancia relativa
+    peso: 25
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: pesos-rubrica
+  - id: evidencias-observables
+    descripcion: Cada nivel de logro describe evidencia observable, no adjetivos vacíos
+    peso: 30
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: cobertura-entregable
+    descripcion: Cubre todas las dimensiones relevantes del entregable
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false

@@ -1,0 +1,43 @@
+artefacto: guion-docente
+version: 1
+criterios:
+  - id: objetivos-claros
+    descripcion: Declara objetivos de aprendizaje observables al inicio, coherentes
+      con el tema
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: secuencia-impartible
+    descripcion: La secuencia de la sesión tiene tiempos, transiciones y puede
+      impartirse tal cual
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: anclaje-temario
+    descripcion: Cada bloque se apoya en contenido real del temario citado con
+      página y párrafo
+    peso: 20
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: citas-formato
+  - id: preguntas-al-aula
+    descripcion: Incluye preguntas para el alumnado distribuidas a lo largo de la sesión
+    peso: 10
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: ejemplos-concretos
+    descripcion: Los ejemplos son concretos y del dominio del tema, no genéricos
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: cierre-y-evaluacion
+    descripcion: Tiene cierre con síntesis y comprobación de comprensión
+    peso: 10
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: estructura-completa
+    descripcion: Contiene todas las secciones obligatorias del guion
+    peso: 10
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: estructura-secciones

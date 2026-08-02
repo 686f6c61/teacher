@@ -1,0 +1,20 @@
+schemaVersion: "1"
+name: teacher:review-topics
+description: Revisa, renombra o fusiona temas de la taxonomía propuesta.
+usage: /teacher:review-topics
+category: ingesta
+mode: interactive
+confirmation: prompt
+input:
+  type: object
+  required: []
+  properties: {}
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.reviewTopics
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

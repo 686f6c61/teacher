@@ -1,0 +1,39 @@
+schemaVersion: "1"
+name: teacher:generar-practica
+description: Genera un pack de prácticas/laboratorios originales para uno o varios temas.
+usage: /teacher:generar-practica --asignatura-id <id> --temas "Tema 1,Tema 2" --output-dir <dir>
+category: generacion
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - asignaturaId
+    - temas
+  properties:
+    asignaturaId:
+      type: string
+      minLength: 1
+      maxLength: 64
+    temas:
+      type: array
+      minLength: 1
+      maxLength: 4096
+    outputDir:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    maxTokensSalida:
+      type: number
+      default: 131072
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.generarPractica
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples:
+  - description: Generar laboratorios para varios temas.
+    command: /teacher:generar-practica --asignatura-id ia-101 --temas "Tema 1,Tema 2" --output-dir out/practicas

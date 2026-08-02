@@ -1,0 +1,25 @@
+schemaVersion: "1"
+name: teacher:verificar-refs
+description: Detecta citas mal formadas o no localizables en un fichero.
+usage: /teacher:verificar-refs <archivo>
+category: bibliografia
+mode: read
+confirmation: none
+input:
+  type: object
+  required:
+    - ruta
+  properties:
+    ruta:
+      type: string
+      minLength: 1
+      maxLength: 4096
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.verificarRefs
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

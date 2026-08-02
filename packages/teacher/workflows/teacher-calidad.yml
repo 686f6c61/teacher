@@ -1,0 +1,27 @@
+schemaVersion: "1"
+name: teacher:calidad
+description: "Evalúa un artefacto o carpeta contra su rúbrica de calidad: nota 0-100 con desglose por criterio y verificación de fidelidad al linaje del temario."
+usage: /teacher:calidad <ruta> [--asignatura-id <id>]
+category: plataforma
+mode: read
+confirmation: none
+input:
+  type: object
+  required:
+    - ruta
+  properties:
+    ruta:
+      type: string
+      description: Artefacto .md o carpeta con artefactos generados.
+    asignatura-id:
+      type: string
+      description: Asignatura cuyos fragmentos del índice se usan para la fidelidad.
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.calidad
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

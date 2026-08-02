@@ -1,0 +1,25 @@
+artefacto: errores-frecuentes
+version: 1
+criterios:
+  - id: errores-reales
+    descripcion: Los malentendidos son plausibles del aprendizaje real del tema, no
+      inventados
+    peso: 30
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: senal-deteccion
+    descripcion: Cada error tiene señales observables en respuestas del alumnado
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: intervencion-docente
+    descripcion: Cada error tiene una intervención concreta y breve para corregirlo
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: anclaje-temario
+    descripcion: Los errores refieren conceptos reales del tema con cita
+    peso: 20
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: citas-formato

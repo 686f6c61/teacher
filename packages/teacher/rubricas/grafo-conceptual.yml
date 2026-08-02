@@ -1,0 +1,36 @@
+artefacto: grafo-conceptual
+version: 1
+criterios:
+  - id: sin-ruido
+    descripcion: Los nodos son conceptos del tema, sin palabras vacías ni metadatos
+    peso: 20
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: grafo-sin-ruido
+  - id: conectividad
+    descripcion: El grafo no tiene nodos huérfanos injustificados
+    peso: 15
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: grafo-conectividad
+  - id: etiquetas-legibles
+    descripcion: Las etiquetas están limpias y en el idioma del curso
+    peso: 15
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: grafo-etiquetas
+  - id: mapa-conceptual-real
+    descripcion: El grafo relaciona conceptos académicos del tema, no solo secciones, tarjetas, pasos lineales o nodos conectados al tema central
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: relaciones-docentes-utiles
+    descripcion: Las aristas usan relaciones con significado docente claro (define, aplica, contrasta, evalúa, visualiza, formaliza, prepara) y ayudan a explicar dependencias entre conceptos
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: legibilidad-profesor
+    descripcion: La densidad del grafo permite revisarlo en clase o preparación docente sin convertirse en un kanban saturado ni una lista ilegible
+    peso: 10
+    comprobacion: llm
+    puede_no_aplicar: false

@@ -1,0 +1,24 @@
+artefacto: ejemplos-contraejemplos
+version: 1
+criterios:
+  - id: trio-completo
+    descripcion: Cada concepto tiene ejemplo correcto, contraejemplo y caso límite
+    peso: 30
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: contraejemplo-util
+    descripcion: El contraejemplo muestra el error típico, no un absurdo
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: caso-limite-revelador
+    descripcion: El caso límite expone dónde el concepto deja de aplicar
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: anclaje-temario
+    descripcion: Los conceptos son del tema y se citan
+    peso: 20
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: citas-formato

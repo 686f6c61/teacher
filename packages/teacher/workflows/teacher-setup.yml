@@ -1,0 +1,43 @@
+schemaVersion: "1"
+name: teacher:setup
+description: |
+  Wizard de primer uso. Configura proveedores LLM, descubre modelos en
+  línea, define la carpeta raíz de PDFs y, de forma opcional, activa el
+  cifrado en reposo. En terminal, el mismo flujo se ejecuta con
+  `teacher setup` o desde el menú guiado con la opción [2].
+usage: /teacher:setup
+category: plataforma
+mode: interactive
+confirmation: prompt
+input:
+  type: object
+  required: []
+  properties:
+    noInteractivo:
+      type: boolean
+      description: |
+        Si es true, el wizard exige `datosNoInteractivo` con todas las
+        decisiones predefinidas (proveedores, apiKeys, modelos, rutaPdfs,
+        guardarCredenciales, activarCifrado, frase de paso). Pensado para
+        tests, smokes e integraciones automatizadas.
+    rutaPerfil:
+      type: string
+      description: Override de la ruta de profile.yml. Si no se pasa, se usa XDG_CONFIG_HOME/teacher-cli/profile.yml (o $HOME/.config como fallback).
+    rutaCredenciales:
+      type: string
+      description: Override de la ruta de credentials.env. Se deriva de rutaPerfil si no se pasa (fichero adyacente con permisos 0600).
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.setup
+exit_codes:
+  "0": éxito; perfil y credenciales escritos
+  "1": error genérico (validación o E/S)
+  "2": error tipado (clave inválida, passphrase débil, ruta PDFs no accesible)
+  "64": cancelación del usuario
+examples:
+  - description: Primera vez, modo interactivo.
+    command: /teacher:setup
+  - description: Smoke o test en modo no interactivo con datos predefinidos.
+    command: /teacher:setup --no-interactive
+  - description: Sustitución de ruta de perfil para pruebas locales aisladas.
+    command: /teacher:setup --no-interactive --ruta-perfil /tmp/profile.yml

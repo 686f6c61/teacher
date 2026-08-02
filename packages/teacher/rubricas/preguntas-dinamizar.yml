@@ -1,0 +1,29 @@
+artefacto: preguntas-dinamizar
+version: 1
+criterios:
+  - id: abiertas-de-verdad
+    descripcion: Las preguntas no se responden con sí/no ni con una definición memorizada
+    peso: 30
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: conexion-actualidad
+    descripcion: Conectan el temario con situaciones actuales reconocibles
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: progresion
+    descripcion: Van de activación inicial a análisis más profundo
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: formulacion-oral
+    descripcion: Están formuladas para decirse en voz alta, no para leerse
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: cantidad-util
+    descripcion: Hay suficientes para una sesión sin ser un listado interminable
+    peso: 10
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: estructura-secciones

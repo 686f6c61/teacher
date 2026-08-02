@@ -1,0 +1,25 @@
+schemaVersion: "1"
+name: teacher:export-ics
+description: Exporta el calendario del curso a un fichero ICS.
+usage: /teacher:export-ics <calendario>
+category: export
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - id
+  properties:
+    id:
+      type: string
+      minLength: 1
+      maxLength: 4096
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.exportIcs
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

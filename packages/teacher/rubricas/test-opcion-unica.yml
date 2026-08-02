@@ -1,0 +1,29 @@
+artefacto: test-opcion-unica
+version: 1
+criterios:
+  - id: opcion-unica
+    descripcion: Cada pregunta tiene una única respuesta correcta inequívoca
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: solucion-localizada
+    descripcion: La respuesta correcta explica el motivo y localiza tema, página y párrafo o bloque
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: distractores-plausibles
+    descripcion: Los distractores reflejan errores reales del alumnado, no rellenos evidentes
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: dificultad-universitaria
+    descripcion: La dificultad está graduada y es adecuada para alumnado universitario
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: anclaje-temario
+    descripcion: Las preguntas se sostienen en el temario citado
+    peso: 15
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: citas-formato

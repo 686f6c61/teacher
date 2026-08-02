@@ -1,0 +1,25 @@
+schemaVersion: "1"
+name: teacher:bibliografia
+description: Obtiene referencias APA verificadas del tema.
+usage: /teacher:bibliografia "<tema>"
+category: bibliografia
+mode: read
+confirmation: none
+input:
+  type: object
+  required:
+    - tema
+  properties:
+    tema:
+      type: string
+      minLength: 1
+      maxLength: 200
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.bibliografia
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

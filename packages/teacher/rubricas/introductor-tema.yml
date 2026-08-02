@@ -1,0 +1,29 @@
+artefacto: introductor-tema
+version: 1
+criterios:
+  - id: motivacion-actual
+    descripcion: Explica por qué el tema importa hoy con un gancho real y verosímil
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: caso-cotidiano
+    descripcion: Incluye un caso cotidiano que el alumnado reconoce sin conocer el tema
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: lecturas-autoridad
+    descripcion: Tiene entre 1 y 5 lecturas de autoridad, sin URLs inventadas
+    peso: 20
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: lecturas-introductor
+  - id: longitud-introductoria
+    descripcion: "Es breve: prepara para la clase, no la sustituye"
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: anclaje-temario
+    descripcion: Lo que afirma del tema se sostiene en el temario
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false

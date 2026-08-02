@@ -1,0 +1,82 @@
+{
+  "name": "@uni-686f6c61/teacher",
+  "version": "0.6.0",
+  "private": false,
+  "description": "Pi package y CLI para convertir temarios en materiales docentes verificables.",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "teacher",
+    "education",
+    "cli",
+    "rag",
+    "teaching"
+  ],
+  "license": "MIT",
+  "author": "Rafael Benítez <rafael.benitez@sparring.dev> (Sparring)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/686f6c61/teacher.git",
+    "directory": "packages/teacher"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "teacher": "./dist/bin.js"
+  },
+  "pi": {
+    "extensions": [
+      "./pi-extension/index.js"
+    ]
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./pi-extension": "./pi-extension/index.js",
+    "./pi-extension/index.js": "./pi-extension/index.js"
+  },
+  "files": [
+    "dist",
+    "pi-extension",
+    "workflows",
+    "README.md",
+    "LICENSE",
+    "rubricas"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist .tsc-cache",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "yaml": "2.9.0",
+    "zod": "4.4.3",
+    "@uni-686f6c61/core": "workspace:*",
+    "@uni-686f6c61/teacher-llm-router": "workspace:*",
+    "@uni-686f6c61/teacher-embeddings-router": "workspace:*",
+    "@uni-686f6c61/teacher-kb": "workspace:*",
+    "@uni-686f6c61/teacher-bibliography": "workspace:*",
+    "@uni-686f6c61/teacher-calendar": "workspace:*",
+    "@uni-686f6c61/teacher-graph": "workspace:*",
+    "@uni-686f6c61/teacher-skins": "workspace:*",
+    "@uni-686f6c61/teacher-generation": "workspace:*",
+    "@uni-686f6c61/teacher-rubrics": "workspace:*",
+    "@uni-686f6c61/teacher-correction": "workspace:*",
+    "@uni-686f6c61/teacher-forum": "workspace:*",
+    "@uni-686f6c61/teacher-lab": "workspace:*",
+    "@uni-686f6c61/teacher-export": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22.0.0 <23"
+  }
+}

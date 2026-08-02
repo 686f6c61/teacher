@@ -1,0 +1,30 @@
+artefacto: vocabulario
+version: 1
+criterios:
+  - id: definicion-precisa
+    descripcion: Cada término tiene definición correcta y al nivel universitario del tema
+    peso: 30
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: ejemplo-por-termino
+    descripcion: Cada término incluye un ejemplo que lo distingue de términos próximos
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: referencia-al-temario
+    descripcion: Los términos del temario llevan referencia exacta; los de apoyo se
+      marcan como tales
+    peso: 25
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: citas-formato
+  - id: cobertura-del-tema
+    descripcion: Cubre los conceptos clave del tema sin rellenar con términos triviales
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: sin-circularidad
+    descripcion: Ninguna definición usa el propio término definido como definición
+    peso: 10
+    comprobacion: llm
+    puede_no_aplicar: false

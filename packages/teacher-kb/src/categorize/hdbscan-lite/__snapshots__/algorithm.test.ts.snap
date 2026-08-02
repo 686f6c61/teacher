@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`hdbscanLite - determinismo > snapshot estable: las etiquetas de la fixture 3-gaussianas con seed=42 coinciden con el snapshot > etiquetas-3-gaussianas-seed-42 1`] = `
+[
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+]
+`;

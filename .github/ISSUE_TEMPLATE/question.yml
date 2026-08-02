@@ -1,0 +1,63 @@
+name: Pregunta
+description: Pregunta sobre el uso del CLI, la API o los paquetes del monorepo.
+title: "[Pregunta] "
+labels:
+  - "question"
+  - "status:triage"
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir una pregunta, comprueba si ya existe respuesta en:
+        - [GitHub Discussions](https://github.com/686f6c61/teacher/discussions)
+        - [CONTRIBUTING.md](../CONTRIBUTING.md)
+        - Los READMEs de los paquetes en `packages/*/README.md`
+
+        Si tu pregunta es sobre una posible vulnerabilidad, usa el canal de [SECURITY.md](../SECURITY.md).
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Pregunta
+      description: Formula tu pregunta con el mayor detalle posible. Incluye el contexto necesario para entenderla.
+      placeholder: "¿Cómo puedo configurar X para que haga Y?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: Lo que has probado
+      description: Describe qué has intentado hasta ahora. Esto ayuda a no repetir caminos ya explorados.
+      placeholder: "He revisado la documentación de X y he probado Y, pero obtengo Z."
+    validations:
+      required: true
+
+  - type: input
+    id: package
+    attributes:
+      label: Paquete relacionado
+      description: "Si la pregunta es sobre un paquete concreto, indícalo (ej: @uni-686f6c61/teacher-kb). Deja en blanco si es general."
+      placeholder: "@uni-686f6c61/teacher-kb"
+    validations:
+      required: false
+
+  - type: input
+    id: node-version
+    attributes:
+      label: Versión de Node.js
+      description: "Resultado de `node --version`."
+      placeholder: "v22.22.2"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Lista de comprobación
+      options:
+        - label: He buscado en los issues existentes y en las Discussions sin encontrar respuesta.
+          required: true
+        - label: He leído la documentación relevante del paquete o del CLI.
+          required: true

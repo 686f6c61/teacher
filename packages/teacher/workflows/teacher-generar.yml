@@ -1,0 +1,54 @@
+schemaVersion: "1"
+name: teacher:generar
+description: Genera ejercicios verificables para una asignatura con solución, niveles y citas literales al material.
+usage: /teacher:generar --asignatura-id <id> --num-ejercicios <N> [--tema-filtro "<tema>"] [--tipos ...] [--max-tokens-salida <N>] [--output-path <ruta>|--output-dir <dir>]
+category: generacion
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - asignaturaId
+    - numEjercicios
+  properties:
+    asignaturaId:
+      type: string
+      minLength: 1
+      maxLength: 64
+    numEjercicios:
+      type: number
+    tipos:
+      type: array
+    dificultadMin:
+      type: number
+    dificultadMax:
+      type: number
+    temaFiltro:
+      type: string
+      minLength: 1
+      maxLength: 200
+    maxTokensSalida:
+      type: number
+      default: 131072
+    outputPath:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    outputDir:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    formato:
+      type: string
+      maxLength: 8
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.generar
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples:
+  - description: Generar un pack auditable de ejercicios de un tema.
+    command: /teacher:generar --asignatura-id ia-101 --tema-filtro "Tema 1" --num-ejercicios 10 --output-dir out/ejercicios

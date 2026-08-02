@@ -1,0 +1,56 @@
+{
+  "name": "@uni-686f6c61/teacher-embeddings-router",
+  "version": "0.6.0",
+  "private": false,
+  "description": "Selección de backend de embeddings para la suite @uni-686f6c61/teacher.",
+  "license": "MIT",
+  "author": "Rafael Benítez <rafael.benitez@sparring.dev> (Sparring)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/686f6c61/teacher.git",
+    "directory": "packages/teacher-embeddings-router"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "clean": "rm -rf dist .tsc-cache"
+  },
+  "dependencies": {
+    "@uni-686f6c61/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@huggingface/transformers": "4.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@huggingface/transformers": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "4.2.0"
+  },
+  "engines": {
+    "node": ">=22.0.0 <23"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,24 @@
+artefacto: foro
+version: 1
+criterios:
+  - id: responde-la-duda
+    descripcion: La respuesta resuelve la pregunta planteada, no una parecida
+    peso: 35
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: citas-verificables
+    descripcion: Las afirmaciones del temario llevan cita exacta
+    peso: 30
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: citas-formato
+  - id: nivel-adecuado
+    descripcion: Explica al nivel del alumnado sin condescendencia ni jerga gratuita
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: honestidad-limites
+    descripcion: Si el temario no cubre la duda, lo dice en vez de inventar
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false

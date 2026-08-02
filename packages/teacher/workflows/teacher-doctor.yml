@@ -1,0 +1,23 @@
+schemaVersion: "1"
+name: teacher:doctor
+description: "Diagnostica el entorno local: binarios nativos, proveedor LLM con latencia, herramientas de exportación, índice de la asignatura y permisos."
+usage: /teacher:doctor [--json]
+category: plataforma
+mode: read
+confirmation: none
+input:
+  type: object
+  required: []
+  properties:
+    json:
+      type: boolean
+      description: Devuelve el diagnóstico como JSON para automatizaciones.
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.doctor
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

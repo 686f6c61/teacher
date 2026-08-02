@@ -1,0 +1,70 @@
+schemaVersion: "1"
+name: teacher:evaluar
+description: Genera un informe de valoración de una entrega del alumno; puede usar una rúbrica guardada, una rúbrica en fichero o una rúbrica provisional.
+usage: /teacher:evaluar <carpeta> [--asignatura-id <id>] o /teacher:evaluar --entrega-path <ruta> [--rubric-id <id>|--rubrica-path <ruta>|--actividad-path <ruta>|--descripcion <texto>]
+category: evaluacion
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - asignaturaId
+  properties:
+    asignaturaId:
+      type: string
+      minLength: 1
+      maxLength: 64
+    rubricId:
+      type: string
+      minLength: 1
+      maxLength: 64
+    carpetaPath:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    rubricaPath:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    actividadPath:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    descripcion:
+      type: string
+      minLength: 1
+      maxLength: 4000
+    entregaPath:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    alumnoId:
+      type: string
+      minLength: 1
+      maxLength: 64
+    ejercicioId:
+      type: string
+      minLength: 1
+      maxLength: 64
+    outputPath:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    formato:
+      type: string
+      maxLength: 8
+    maxTokensCriterio:
+      type: number
+      default: 131072
+    maxTokensResumen:
+      type: number
+      default: 131072
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.evaluar
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

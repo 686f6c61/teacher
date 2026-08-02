@@ -1,0 +1,29 @@
+artefacto: ticket-salida
+version: 1
+criterios:
+  - id: rango-preguntas
+    descripcion: Tiene entre 3 y 5 preguntas de cierre
+    peso: 20
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: preguntas-ticket
+  - id: respuesta-esperada
+    descripcion: Cada pregunta lleva respuesta esperada concreta
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: senal-ok-ko
+    descripcion: Define qué cuenta como OK y como KO sin ambigüedad
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: accion-docente
+    descripcion: Cada resultado KO tiene una acción docente asociada
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: rapidez
+    descripcion: Se contesta en pocos minutos al final de la clase
+    peso: 10
+    comprobacion: llm
+    puede_no_aplicar: false

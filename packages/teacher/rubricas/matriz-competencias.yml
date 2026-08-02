@@ -1,0 +1,25 @@
+artefacto: matriz-competencias
+version: 1
+criterios:
+  - id: alineamiento
+    descripcion: Cada resultado de aprendizaje tiene actividad, evidencia y criterio
+      coherentes entre sí
+    peso: 35
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: evidencias-observables
+    descripcion: Las evidencias son observables y evaluables, no intenciones
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: tabla-consistente
+    descripcion: La tabla tiene columnas consistentes y completas
+    peso: 20
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: tabla-consistente
+  - id: cobertura-del-tema
+    descripcion: Los resultados cubren el tema sin huecos evidentes
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false

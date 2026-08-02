@@ -1,0 +1,28 @@
+artefacto: laboratorio
+version: 1
+criterios:
+  - id: enunciado-autonomo
+    descripcion: El enunciado permite empezar sin información externa
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: entregables-claros
+    descripcion: Define entregables, formato y criterios de aceptación
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: solucion-orientativa
+    descripcion: Incluye solución orientativa que un docente puede usar para corregir
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: dificultad-graduada
+    descripcion: Las partes van de guiadas a abiertas
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: anclaje-temario
+    descripcion: La práctica ejercita contenido real del tema
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false

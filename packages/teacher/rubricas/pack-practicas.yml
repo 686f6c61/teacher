@@ -1,0 +1,25 @@
+artefacto: pack-practicas
+version: 1
+hereda_de: laboratorio
+criterios:
+  - id: agregado
+    descripcion: Cada laboratorio del pack se evalúa con la rúbrica de laboratorio
+    peso: 55
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: agregado-laboratorios
+  - id: cobertura-por-temas
+    descripcion: El pack cubre los temas solicitados con prácticas diferenciadas, no variaciones superficiales del mismo enunciado
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: progresion-dificultad
+    descripcion: La secuencia de prácticas combina niveles fácil, medio y difícil adecuados para alumnado universitario y con entregables claros
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: utilidad-docente-pack
+    descripcion: El conjunto sirve para preparar, impartir y evaluar varias sesiones sin que el profesor tenga que reconstruir instrucciones o criterios
+    peso: 10
+    comprobacion: llm
+    puede_no_aplicar: false

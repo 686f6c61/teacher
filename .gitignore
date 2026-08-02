@@ -1,0 +1,85 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Builds
+dist/
+build/
+.turbo/
+
+# Coberturas y artefactos de tests
+coverage/
+.vitest/
+*.tsbuildinfo
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa
+id_ed25519
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Cachés
+.cache/
+.eslintcache
+.tsc-cache/
+
+# Empaquetado
+*.tgz
+release/
+
+# Trabajo temporal local
+.tmp/
+tmp/
+out/
+teacher-*-artifacts*/
+teacher-*-round*/
+teacher-*-pack*/
+data/
+data-smoke/
+piloto-*.log
+smoke-*.log
+
+# Entorno de desarrollo asistido (no publicar)
+.claude/
+.claude-stop-hook-bypass.json
+
+# ============================================================================
+# Documentación interna: NUNCA en el árbol público
+# ============================================================================
+docs/project/
+docs/plans/
+docs/architecture-overview.md
+docs/getting-started-fase*.md
+docs/**/threat-model*
+docs/**/ADR-*
+.github/dependabot.yml
+
+# Sonar / análisis local
+.scannerwork/
+sonar-project.properties
+
+# Scripts de smoke/piloto históricos (locales)
+scripts/piloto-*.ts
+scripts/smoke-cli.ts
+scripts/smoke-fase*.ts

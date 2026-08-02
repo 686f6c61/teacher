@@ -1,0 +1,30 @@
+artefacto: ejercicios
+version: 1
+criterios:
+  - id: cuatro-tipos
+    descripcion: Incluye tests, preguntas abiertas, problemas guiados y código
+      cuando el tema lo permite
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: true
+  - id: soluciones-completas
+    descripcion: Todos los ejercicios tienen solución o criterios de corrección
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: graduacion
+    descripcion: La dificultad progresa de aplicación directa a transferencia
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: distractores-plausibles
+    descripcion: En los tests, los distractores reflejan errores reales, no rellenos
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: anclaje-temario
+    descripcion: Los ejercicios se sostienen en el temario citado
+    peso: 15
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: citas-formato

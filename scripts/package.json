@@ -1,0 +1,9 @@
+{
+  "name": "@uni-686f6c61/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Scripts internos del monorepo: smokes y piloto fase 8.",
+  "scripts": {
+    "test": "vitest run"
+  }
+}

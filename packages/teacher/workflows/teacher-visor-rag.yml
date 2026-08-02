@@ -1,0 +1,36 @@
+schemaVersion: "1"
+name: teacher:visor-rag
+description: Crea un visor HTML local para auditar el índice RAG, chunks, figuras y vectores.
+usage: /teacher:visor-rag [--asignatura-id <id>] [--output-dir out/visor-rag]
+category: export
+mode: read
+confirmation: none
+input:
+  type: object
+  required: []
+  properties:
+    asignaturaId:
+      type: string
+      minLength: 1
+      maxLength: 64
+    outputDir:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    maxChunks:
+      type: number
+    maxImages:
+      type: number
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.visorRag
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples:
+  - description: Crear el visor RAG con la asignatura actual.
+    command: /teacher:visor-rag --output-dir out/visor-rag
+  - description: Auditar una asignatura concreta con más figuras.
+    command: /teacher:visor-rag --asignatura-id IA-UNIVERSIDAD --maxImages 1000 --output-dir out/visor-rag

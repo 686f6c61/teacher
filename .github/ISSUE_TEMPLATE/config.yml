@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Preguntas y debates generales
+    url: https://github.com/686f6c61/teacher/discussions
+    about: Para preguntas sobre uso, ideas no maduras o debate general, usa GitHub Discussions en lugar de un issue.
+  - name: Vulnerabilidades de seguridad
+    url: https://github.com/686f6c61/teacher/blob/main/SECURITY.md
+    about: Para reportar vulnerabilidades de seguridad, lee la politica de divulgacion responsable antes de contactar.

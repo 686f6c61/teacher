@@ -1,0 +1,20 @@
+schemaVersion: "1"
+name: teacher:export-calendar
+description: Exporta el calendario del curso en formato ICS o YAML.
+usage: /teacher:export-calendar [--ics|--yml]
+category: export
+mode: read
+confirmation: none
+input:
+  type: object
+  required: []
+  properties: {}
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.exportCalendar
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

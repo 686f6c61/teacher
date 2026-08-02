@@ -1,0 +1,40 @@
+schemaVersion: "1"
+name: teacher:preguntas-dinamizar
+description: Genera preguntas orales para dinamizar la clase y conectar el temario con situaciones actuales.
+usage: /teacher:preguntas-dinamizar "<tema>" [--html]
+category: generacion
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - tema
+  properties:
+    tema:
+      type: string
+      minLength: 1
+      maxLength: 200
+    asignaturaId:
+      type: string
+      minLength: 1
+      maxLength: 200
+    html:
+      type: boolean
+      default: false
+    outputDir:
+      type: string
+      maxLength: 4096
+    maxTokensSalida:
+      type: number
+      default: 65536
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.preguntasDinamizar
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples:
+  - description: Crear preguntas de dinamización HTML para un tema.
+    command: /teacher:preguntas-dinamizar "Tema 6" --html --output-dir out/dinamizacion

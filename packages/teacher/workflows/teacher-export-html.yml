@@ -1,0 +1,29 @@
+schemaVersion: "1"
+name: teacher:export-html
+description: Exporta un artefacto o carpeta de materiales a HTML navegable.
+usage: /teacher:export-html <artefacto|carpeta>
+category: export
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - id
+  properties:
+    id:
+      type: string
+      minLength: 1
+      maxLength: 4096
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.exportHtml
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples:
+  - description: Crear un índice HTML navegable para todos los materiales de una carpeta.
+    command: /teacher:export-html out --output-path out/index.html
+  - description: Exportar un único Markdown con Mermaid a HTML.
+    command: /teacher:export-html out/grafos/00-grafo-curso.md --output-dir out/grafos

@@ -1,0 +1,25 @@
+artefacto: calendario
+version: 1
+criterios:
+  - id: sesiones-validas
+    descripcion: Las sesiones tienen fechas válidas sin solapamientos injustificados
+    peso: 35
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: calendario-sesiones
+  - id: ics-valido
+    descripcion: El ICS exportado es válido
+    peso: 25
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: calendario-ics
+  - id: reparto-temario
+    descripcion: El calendario reparte el temario en sesiones con duración, carga y progresión razonables para una asignatura real
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: true
+  - id: administracion-docente
+    descripcion: "Incluye información suficiente para administrar la docencia: sesión, tema, horas, objetivo, actividad o hito evaluable cuando proceda"
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: true

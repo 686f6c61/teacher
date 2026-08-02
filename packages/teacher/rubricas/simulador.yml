@@ -1,0 +1,30 @@
+artefacto: simulador
+version: 1
+criterios:
+  - id: diez-preguntas
+    descripcion: Tiene exactamente 10 preguntas numeradas
+    peso: 15
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: preguntas-simulador
+  - id: mezcla-de-tipos
+    descripcion: Mezcla definición, aplicación, comparación, razonamiento y
+      detección de errores
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: guia-de-respuesta
+    descripcion: Cada pregunta tiene guía de respuesta esperada con lo esencial
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: dificultad-universitaria
+    descripcion: El nivel exige comprensión, no memoria literal
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: criterios-autoevaluacion
+    descripcion: Los criterios de autoevaluación permiten al alumnado ubicarse solo
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false

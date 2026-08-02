@@ -1,0 +1,34 @@
+artefacto: diapositivas
+version: 1
+criterios:
+  - id: secuencia-narrativa
+    descripcion: Las diapositivas cuentan una progresión, no una lista inconexa
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: una-idea-por-diapositiva
+    descripcion: Cada diapositiva desarrolla una idea principal
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: notas-docentes
+    descripcion: Cada diapositiva tiene notas para el docente con qué decir y qué preguntar
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: apoyos-pertinentes
+    descripcion: Fórmulas, tablas o esquemas aparecen cuando el contenido los pide
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: true
+  - id: ejemplos-cercanos
+    descripcion: Usa ejemplos actuales y cercanos al alumnado
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: estructura-completa
+    descripcion: Número de diapositivas y secciones dentro del rango del spec
+    peso: 15
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: estructura-secciones

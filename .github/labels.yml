@@ -1,0 +1,146 @@
+# labels.yml — manifest declarativo de labels para el repositorio teacher
+#
+# Aplicar con:
+#   npx github-label-sync --access-token $GITHUB_TOKEN --labels .github/labels.yml 686f6c61/teacher-cli
+#
+# O uno a uno con gh:
+#   gh label create "bug" --color "d73a4a" --description "Comportamiento incorrecto o inesperado"
+#
+# Paleta:
+#   Tipos     -> rojos/naranjas       (#d73a4a, #e4882b, #cfd3d7, #0075ca, #e4e669, #6f42c1, #d93f0b, #0e8a16)
+#   Estados   -> grises/azul claro    (#e2e3e4, #bfd4f2, #f9c513, #b60205, #c5def5)
+#   Prios     -> rojo/amarillo/verde  (#b60205, #f9d0c4, #c2e0c6)
+#   Areas     -> azul marino/violeta  (#1d76db, #5319e7)
+#   Especiales -> varios
+
+- name: "bug"
+  color: "d73a4a"
+  description: "Comportamiento incorrecto o inesperado"
+
+- name: "feature"
+  color: "a2eeef"
+  description: "Solicitud de nueva funcionalidad o mejora"
+
+- name: "refactor"
+  color: "e4e669"
+  description: "Cambio interno sin modificar comportamiento externo"
+
+- name: "docs"
+  color: "0075ca"
+  description: "Mejora o corrección de documentación"
+
+- name: "test"
+  color: "bfd4f2"
+  description: "Añadir o corregir tests"
+
+- name: "chore"
+  color: "cfd3d7"
+  description: "Mantenimiento, dependencias, configuración"
+
+- name: "security"
+  color: "d93f0b"
+  description: "Corrección o mejora relacionada con seguridad"
+
+- name: "performance"
+  color: "e4882b"
+  description: "Mejora de rendimiento o eficiencia"
+
+# ── Estados ──────────────────────────────────────────────────────────────────
+
+- name: "status:triage"
+  color: "e2e3e4"
+  description: "Pendiente de clasificación y priorización"
+
+- name: "status:in-progress"
+  color: "f9c513"
+  description: "En desarrollo activo"
+
+- name: "status:blocked"
+  color: "b60205"
+  description: "Bloqueado por una dependencia externa o decisión pendiente"
+
+- name: "status:ready-for-review"
+  color: "c5def5"
+  description: "Listo para revisión por parte del equipo"
+
+- name: "status:wip"
+  color: "f9d0c4"
+  description: "Trabajo en curso, no listo para revisión"
+
+# ── Prioridades ───────────────────────────────────────────────────────────────
+
+- name: "prio:high"
+  color: "b60205"
+  description: "Prioridad alta: bloquea usuarios o funcionalidad crítica"
+
+- name: "prio:medium"
+  color: "f9c513"
+  description: "Prioridad media: importante pero no urgente"
+
+- name: "prio:low"
+  color: "c2e0c6"
+  description: "Prioridad baja: mejora deseable, no urgente"
+
+# ── Areas ─────────────────────────────────────────────────────────────────────
+
+- name: "area:cli"
+  color: "1d76db"
+  description: "Paquete @uni-686f6c61/teacher (CLI principal)"
+
+- name: "area:llm"
+  color: "5319e7"
+  description: "Paquete teacher-llm-router"
+
+- name: "area:embeddings"
+  color: "5319e7"
+  description: "Paquete teacher-embeddings-router"
+
+- name: "area:kb"
+  color: "1d76db"
+  description: "Paquete teacher-kb (base de conocimiento)"
+
+- name: "area:multimodal"
+  color: "5319e7"
+  description: "Soporte multimodal (imágenes, audio)"
+
+- name: "area:export"
+  color: "1d76db"
+  description: "Paquete teacher-export"
+
+- name: "area:forum"
+  color: "1d76db"
+  description: "Paquete teacher-forum"
+
+- name: "area:correction"
+  color: "1d76db"
+  description: "Paquete teacher-correction"
+
+- name: "area:docker"
+  color: "0e8a16"
+  description: "Infraestructura Docker y contenedores"
+
+- name: "area:ci"
+  color: "0e8a16"
+  description: "GitHub Actions y pipelines de integración continua"
+
+# ── Especiales ────────────────────────────────────────────────────────────────
+
+- name: "good first issue"
+  color: "7057ff"
+  description: "Buen punto de entrada para colaboradores nuevos"
+
+- name: "help wanted"
+  color: "008672"
+  description: "Se agradece ayuda de la comunidad"
+
+- name: "breaking change"
+  color: "d93f0b"
+  description: "Cambio que rompe la compatibilidad con versiones anteriores"
+
+- name: "needs-discussion"
+  color: "e4882b"
+  description: "Requiere debate o consenso antes de implementar"
+
+- name: "question"
+  color: "d876e3"
+  description: "Pregunta sobre uso, API o comportamiento"

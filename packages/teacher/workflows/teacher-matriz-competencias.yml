@@ -1,0 +1,40 @@
+schemaVersion: "1"
+name: teacher:matriz-competencias
+description: Genera una matriz que alinea resultados de aprendizaje, actividades, evidencias y evaluación.
+usage: /teacher:matriz-competencias "<tema>" [--html]
+category: generacion
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - tema
+  properties:
+    tema:
+      type: string
+      minLength: 1
+      maxLength: 200
+    asignaturaId:
+      type: string
+      minLength: 1
+      maxLength: 200
+    html:
+      type: boolean
+      default: false
+    outputDir:
+      type: string
+      maxLength: 4096
+    maxTokensSalida:
+      type: number
+      default: 65536
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.matrizCompetencias
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples:
+  - description: Crear una matriz de competencias HTML para un tema.
+    command: /teacher:matriz-competencias "Tema 1" --html --output-dir out/competencias

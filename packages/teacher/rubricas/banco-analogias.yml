@@ -1,0 +1,24 @@
+artefacto: banco-analogias
+version: 1
+criterios:
+  - id: analogias-utiles
+    descripcion: Las analogías iluminan el concepto desde la experiencia común
+    peso: 30
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: limites-explicitos
+    descripcion: Cada analogía declara dónde deja de funcionar
+    peso: 30
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: analogias-peligrosas
+    descripcion: Señala analogías populares que deforman el concepto y por qué
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: anclaje-temario
+    descripcion: Los conceptos analogizados son del tema con cita
+    peso: 15
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: citas-formato

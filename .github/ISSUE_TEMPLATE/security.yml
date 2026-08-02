@@ -1,0 +1,39 @@
+name: Vulnerabilidad de seguridad
+description: "[NO usar para vulnerabilidades] Lee las instrucciones antes de continuar."
+title: "[SEGURIDAD] — no usar este formulario"
+labels:
+  - "type:security"
+  - "status:triage"
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Los issues publicos no son el canal correcto para vulnerabilidades
+
+        **No reportes vulnerabilidades de seguridad a traves de este formulario.**
+
+        Los issues de GitHub son publicos. Publicar una vulnerabilidad aqui antes de que exista
+        un parche pone en riesgo a todos los usuarios del paquete.
+
+        ## Que debes hacer
+
+        Usa el canal de divulgacion responsable descrito en [SECURITY.md](../SECURITY.md):
+
+        - **Correo**: `rafael.benitez@sparring.dev`
+        - **Asunto**: `[SECURITY] @uni-686f6c61 — <resumen breve>`
+
+        Incluye en tu correo:
+        - Descripcion del problema.
+        - Pasos para reproducirlo.
+        - Impacto estimado y version afectada.
+        - Prueba de concepto si la tienes.
+
+        **Compromiso de respuesta**: acuse de recibo en un plazo maximo de 72 horas.
+
+        Si no recibes respuesta en ese plazo, reintenta el contacto antes de divulgar publicamente.
+
+        ---
+
+        Si has llegado aqui por error y lo que quieres reportar NO es una vulnerabilidad de seguridad,
+        cierra esta ventana y usa la plantilla de **informe de error** o **solicitud de funcionalidad**.

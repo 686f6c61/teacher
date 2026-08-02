@@ -1,0 +1,28 @@
+schemaVersion: "1"
+name: teacher:onboard
+description: |
+  Asistente para configurar una asignatura concreta (perfil de modelos,
+  primera ingesta y carpeta de PDFs). Ejecuta antes `/teacher:setup` para
+  tener el perfil global del profesor: si está presente, `lib/onboard.ts`
+  infiere el perfil de modelos y la raíz de PDFs sin pedirlos de nuevo. En
+  terminal, el mismo flujo se ejecuta con `teacher onboard` o desde el menú
+  guiado con la opción [3].
+usage: /teacher:onboard --asignatura-id <id> --asignatura-nombre <nombre>
+category: plataforma
+mode: interactive
+confirmation: prompt
+input:
+  type: object
+  required: []
+  properties: {}
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.onboard
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples:
+  - description: Crear una asignatura después de ejecutar `/teacher:setup`.
+    command: /teacher:onboard --asignatura-id ia-101 --asignatura-nombre "Inteligencia Artificial 101"

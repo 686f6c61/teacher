@@ -1,0 +1,25 @@
+schemaVersion: "1"
+name: teacher:export-moodle
+description: Exporta el banco de preguntas de un tema como Moodle QTI 2.1.
+usage: /teacher:export-moodle "<tema>"
+category: export
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - tema
+  properties:
+    tema:
+      type: string
+      minLength: 1
+      maxLength: 200
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.exportMoodle
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

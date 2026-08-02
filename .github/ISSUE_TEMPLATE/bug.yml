@@ -1,0 +1,127 @@
+name: Informe de error
+description: Informa de un comportamiento incorrecto o inesperado en cualquier paquete del monorepo.
+title: "fix: <descripción breve del error>"
+labels:
+  - "type:bug"
+  - "status:triage"
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por tomarte el tiempo de reportar un error.
+        Rellena cada campo con la mayor precisión posible; cuanta más información aportes, antes se puede reproducir y corregir.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del error
+      description: Explica qué ocurre y en qué contexto. Sé concreto.
+      placeholder: "Al ejecutar X con los parámetros Y, el programa hace Z en lugar de W."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      description: Secuencia mínima y completa de pasos para llegar al error.
+      placeholder: |
+        1. Instala las dependencias con `pnpm install`.
+        2. Ejecuta `pnpm --filter @uni-686f6c61/<paquete> test`.
+        3. Observa el error en la línea X.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamiento esperado
+      description: Qué debería ocurrir si el código funcionase correctamente.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamiento real
+      description: Qué ocurre en realidad. Incluye el mensaje de error completo si lo hay.
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: package
+    attributes:
+      label: Paquete afectado
+      description: "Nombre del paquete donde se manifiesta el error (ej: @uni-686f6c61/teacher-kb)."
+      placeholder: "@uni-686f6c61/teacher-kb"
+    validations:
+      required: true
+
+  - type: input
+    id: package-version
+    attributes:
+      label: Versión del paquete afectado
+      description: "Versión exacta del paquete (ej: 0.1.0). Encuéntrala en el package.json del paquete."
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: node-version
+    attributes:
+      label: Versión de Node.js
+      description: "Resultado de `node --version`."
+      placeholder: "v22.22.2"
+    validations:
+      required: true
+
+  - type: input
+    id: pnpm-version
+    attributes:
+      label: Versión de pnpm
+      description: "Resultado de `pnpm --version`."
+      placeholder: "10.33.4"
+    validations:
+      required: true
+
+  - type: textarea
+    id: teacher-status
+    attributes:
+      label: Output de `teacher status`
+      description: |
+        Si el CLI está operativo, pega aquí el output completo de `teacher status`.
+        Si el CLI no arranca, escribe "CLI no disponible" e indica el error que muestra.
+      render: shell
+    validations:
+      required: false
+
+  - type: input
+    id: os
+    attributes:
+      label: Sistema operativo
+      description: "SO y versión donde se reproduce el error (ej: Ubuntu 24.04, macOS 15.2, Windows 11)."
+      placeholder: "Ubuntu 24.04"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto adicional
+      description: Capturas de pantalla, logs completos, ficheros de configuración relevantes, o cualquier otro detalle que ayude a reproducir el problema.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Lista de comprobación
+      options:
+        - label: He buscado en los issues existentes y no encuentro un duplicado.
+          required: true
+        - label: He reproducido el error con la versión más reciente del paquete.
+          required: true
+        - label: He incluido los pasos mínimos para reproducirlo.
+          required: true

@@ -1,0 +1,36 @@
+artefacto: caso
+version: 1
+criterios:
+  - id: dilema-real
+    descripcion: Plantea un dilema con tensión real entre opciones defendibles, sin
+      solución única
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: preguntas-abiertas
+    descripcion: Tiene entre 4 y 6 preguntas abiertas numeradas
+    peso: 15
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: preguntas-caso
+  - id: actores-y-contexto
+    descripcion: Define actores con intereses distintos y contexto suficiente para debatir
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: conexion-temario
+    descripcion: El dilema obliga a usar conceptos del tema para argumentar
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: actualidad-verosimil
+    descripcion: La situación es contemporánea y verosímil sin afirmar hechos no
+      verificables
+    peso: 10
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: notas-profesor
+    descripcion: Las notas del profesor orientan el debate sin cerrar la respuesta
+    peso: 10
+    comprobacion: llm
+    puede_no_aplicar: false

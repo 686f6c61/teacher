@@ -1,0 +1,20 @@
+artefacto: banco-moodle
+version: 1
+hereda_de: ejercicios
+criterios:
+  - id: xml-valido
+    descripcion: El XML Moodle es válido e importable
+    peso: 55
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: moodle-xml
+  - id: preguntas-docentes
+    descripcion: Las preguntas evalúan contenido real del tema y no solo la mecánica de citar, exportar o usar teacher
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: feedback-citado
+    descripcion: El feedback de Moodle ayuda al estudiante a entender por qué una respuesta es correcta o incorrecta e incluye referencia verificable al temario cuando procede
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false

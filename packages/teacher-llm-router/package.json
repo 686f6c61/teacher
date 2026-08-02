@@ -1,0 +1,49 @@
+{
+  "name": "@uni-686f6c61/teacher-llm-router",
+  "version": "0.6.0",
+  "private": false,
+  "description": "Selección y fallback de LLM por tarea para la suite @uni-686f6c61/teacher.",
+  "license": "MIT",
+  "author": "Rafael Benítez <rafael.benitez@sparring.dev> (Sparring)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/686f6c61/teacher.git",
+    "directory": "packages/teacher-llm-router"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "clean": "rm -rf dist .tsc-cache"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.115.0",
+    "@uni-686f6c61/core": "workspace:*",
+    "openai": "7.3.0",
+    "p-retry": "8.0.0",
+    "zod": "4.4.3"
+  },
+  "engines": {
+    "node": ">=22.0.0 <23"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

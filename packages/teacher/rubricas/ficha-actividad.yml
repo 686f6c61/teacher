@@ -1,0 +1,28 @@
+artefacto: ficha-actividad
+version: 1
+criterios:
+  - id: instrucciones-autonomas
+    descripcion: El alumnado puede empezar a trabajar sin preguntar nada
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: entregable-definido
+    descripcion: Define qué se entrega, en qué formato y cuándo
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: tiempo-realista
+    descripcion: El tiempo estimado es coherente con la tarea pedida
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: criterios-evaluacion
+    descripcion: Los criterios de evaluación son observables y conocidos de antemano
+    peso: 25
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: anclaje-temario
+    descripcion: La actividad ejercita contenido real del tema
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false

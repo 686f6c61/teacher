@@ -1,0 +1,43 @@
+schemaVersion: "1"
+name: teacher:foro
+description: Responde una pregunta del alumno citando literalmente el material del curso.
+usage: /teacher:foro --asignatura-id <id> --pregunta "<texto>" [--max-chunks-contexto <N>] [--max-tokens-salida <N>] [--formato md|json] [--output-path <ruta>]
+category: evaluacion
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - asignaturaId
+    - pregunta
+  properties:
+    asignaturaId:
+      type: string
+      minLength: 1
+      maxLength: 64
+    pregunta:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    outputPath:
+      type: string
+      minLength: 1
+      maxLength: 4096
+    formato:
+      type: string
+      maxLength: 8
+    maxChunksContexto:
+      type: number
+      default: 64
+    maxTokensSalida:
+      type: number
+      default: 131072
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.foro
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

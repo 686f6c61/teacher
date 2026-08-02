@@ -1,0 +1,72 @@
+name: Solicitud de funcionalidad
+description: Propón una funcionalidad nueva o una mejora significativa en cualquier paquete del monorepo.
+title: "feat: <descripción breve de la funcionalidad>"
+labels:
+  - "type:feature"
+  - "status:triage"
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de proponer una funcionalidad, comprueba que no existe un issue abierto con la misma propuesta.
+        Las propuestas claras y bien fundamentadas tienen muchas más posibilidades de ser implementadas.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema u oportunidad
+      description: |
+        Describe el problema que esta funcionalidad resolvería o la oportunidad que aprovecharía.
+        Sé específico: quién se beneficia, en qué situación y por qué importa.
+      placeholder: "Como profesor, necesito X porque Y. Actualmente tengo que hacer Z, que es ineficiente porque..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+      description: |
+        Describe la funcionalidad que propones. Incluye el comportamiento esperado, la interfaz pública
+        si aplica (tipos, comandos CLI, opciones) y, si tienes una idea de implementación, descríbela.
+      placeholder: "Propongo añadir un comando `teacher export --format pdf` que..."
+    validations:
+      required: true
+
+  - type: input
+    id: package
+    attributes:
+      label: Paquete afectado
+      description: "Nombre del paquete donde iría la funcionalidad (ej: @uni-686f6c61/teacher-export). Si no estás seguro, déjalo en blanco."
+      placeholder: "@uni-686f6c61/teacher-export"
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: |
+        Describe otras aproximaciones que hayas valorado y por qué las descartaste.
+        Si no has considerado alternativas, escribe "Ninguna".
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto adicional
+      description: Capturas, mockups, enlaces a documentación externa o cualquier referencia que ayude a entender la propuesta.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Lista de comprobación
+      options:
+        - label: He buscado en los issues existentes y no encuentro una propuesta duplicada.
+          required: true
+        - label: He leído la guía de contribución (CONTRIBUTING.md) y esta propuesta es coherente con la filosofía del proyecto.
+          required: true

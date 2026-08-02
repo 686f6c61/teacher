@@ -1,0 +1,46 @@
+{
+  "name": "@uni-686f6c61/teacher-generation",
+  "version": "0.6.0",
+  "private": false,
+  "description": "Generación de tests, vocabulario, ejercicios y figuras.",
+  "license": "MIT",
+  "author": "Rafael Benítez <rafael.benitez@sparring.dev> (Sparring)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/686f6c61/teacher.git",
+    "directory": "packages/teacher-generation"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "clean": "rm -rf dist .tsc-cache"
+  },
+  "dependencies": {
+    "@uni-686f6c61/core": "workspace:*",
+    "@uni-686f6c61/teacher-llm-router": "workspace:*",
+    "zod": "4.4.3"
+  },
+  "engines": {
+    "node": ">=22.0.0 <23"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

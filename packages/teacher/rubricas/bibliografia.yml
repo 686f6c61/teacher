@@ -1,0 +1,25 @@
+artefacto: bibliografia
+version: 1
+criterios:
+  - id: pertinencia
+    descripcion: Cada referencia guarda relación directa con el contenido del tema
+    peso: 30
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: apa-verificada
+    descripcion: Las referencias verificadas en proveedores reales se marcan como tales
+    peso: 30
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: referencias-verificadas
+  - id: sin-invencion
+    descripcion: Ninguna referencia sin verificar se presenta como verificada
+    peso: 25
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: referencias-honestas
+  - id: variedad-de-fuentes
+    descripcion: Mezcla libros, artículos y recursos cuando el tema lo permite
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: true

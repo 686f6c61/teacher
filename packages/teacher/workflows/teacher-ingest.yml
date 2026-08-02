@@ -1,0 +1,26 @@
+schemaVersion: "1"
+name: teacher:ingest
+description: Ingiere un fichero (PDF, MD, IPYNB, etc.) o URL pública en la base
+  de conocimiento.
+usage: /teacher:ingest <ruta|url> [--dry-run] [--no-color] [--verbose]
+category: ingesta
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - origen
+  properties:
+    origen:
+      type: string
+      minLength: 1
+      maxLength: 4096
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.ingest
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples: []

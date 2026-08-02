@@ -1,0 +1,24 @@
+artefacto: evaluacion-entregas
+version: 1
+criterios:
+  - id: nota-coherente
+    descripcion: La nota global es coherente con el desglose por criterio
+    peso: 30
+    comprobacion: determinista
+    puede_no_aplicar: false
+    regla: nota-coherente
+  - id: justificacion-por-criterio
+    descripcion: Cada criterio puntuado tiene justificación con evidencia de la entrega
+    peso: 35
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: feedback-accionable
+    descripcion: El informe dice qué mejorar y cómo, no solo qué está mal
+    peso: 20
+    comprobacion: llm
+    puede_no_aplicar: false
+  - id: tono-profesional
+    descripcion: El tono es respetuoso y centrado en el trabajo, no en la persona
+    peso: 15
+    comprobacion: llm
+    puede_no_aplicar: false

@@ -1,0 +1,49 @@
+# CODEOWNERS — monorepo @uni-686f6c61/teacher
+#
+# Define quién debe revisar cada parte del repositorio.
+# GitHub asigna automáticamente a los propietarios como revisores de cada PR.
+#
+# Ajusta el handle de GitHub si difiere del que aparece aquí.
+# Documentación: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Propietario por defecto: todas las rutas no cubiertas por reglas más específicas.
+* @686f6c61
+
+# Infraestructura y configuración del monorepo
+/.github/                   @686f6c61
+/pnpm-workspace.yaml        @686f6c61
+/tsconfig.base.json         @686f6c61
+/biome.json                 @686f6c61
+/vitest.config.ts           @686f6c61
+
+# Documentación de producto
+/docs/                      @686f6c61
+
+# Paquete raíz del producto
+/packages/teacher/          @686f6c61
+
+# Infraestructura de LLM y embeddings
+/packages/teacher-llm-router/       @686f6c61
+/packages/teacher-embeddings-router/ @686f6c61
+
+# Base de conocimiento y bibliografía
+/packages/teacher-kb/               @686f6c61
+/packages/teacher-bibliography/     @686f6c61
+
+# Generación de contenido y rubricas
+/packages/teacher-generation/       @686f6c61
+/packages/teacher-rubrics/          @686f6c61
+/packages/teacher-correction/       @686f6c61
+
+# Interfaces y presentación
+/packages/teacher-skins/            @686f6c61
+/packages/teacher-export/           @686f6c61
+
+# Funcionalidades adicionales
+/packages/teacher-calendar/         @686f6c61
+/packages/teacher-forum/            @686f6c61
+/packages/teacher-lab/              @686f6c61
+/packages/teacher-graph/            @686f6c61
+
+# Paquete compartido
+/packages/core/                     @686f6c61

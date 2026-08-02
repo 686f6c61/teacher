@@ -1,0 +1,40 @@
+schemaVersion: "1"
+name: teacher:ejemplos-contraejemplos
+description: Genera un banco de ejemplos, contraejemplos y casos límite para enseñar y corregir un tema.
+usage: /teacher:ejemplos-contraejemplos "<tema>" [--html]
+category: generacion
+mode: write
+confirmation: prompt
+input:
+  type: object
+  required:
+    - tema
+  properties:
+    tema:
+      type: string
+      minLength: 1
+      maxLength: 200
+    asignaturaId:
+      type: string
+      minLength: 1
+      maxLength: 200
+    html:
+      type: boolean
+      default: false
+    outputDir:
+      type: string
+      maxLength: 4096
+    maxTokensSalida:
+      type: number
+      default: 65536
+handler:
+  module: "@uni-686f6c61/teacher"
+  export: handlers.ejemplosContraejemplos
+exit_codes:
+  "0": éxito
+  "1": error genérico (validación o E/S)
+  "2": error tipado del paquete hijo
+  "64": cancelación del usuario
+examples:
+  - description: Crear ejemplos y contraejemplos HTML para un tema.
+    command: /teacher:ejemplos-contraejemplos "Tema 1" --html --output-dir out/ejemplos

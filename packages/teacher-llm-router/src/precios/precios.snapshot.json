@@ -1,0 +1,105 @@
+{
+  "fechaVerificacion": "2026-05-11",
+  "fuente": "design interno sección 5.1",
+  "precios": [
+    {
+      "proveedor": "anthropic",
+      "modelo": "claude-opus-4-7",
+      "precioEntradaUsdPorMillon": 5,
+      "precioSalidaUsdPorMillon": 25,
+      "modeloDeFacturacion": "token",
+      "tier": "frontier",
+      "contextoTokens": 1000000
+    },
+    {
+      "proveedor": "anthropic",
+      "modelo": "claude-sonnet-4-6",
+      "precioEntradaUsdPorMillon": 3,
+      "precioSalidaUsdPorMillon": 15,
+      "modeloDeFacturacion": "token",
+      "tier": "balanced",
+      "contextoTokens": 1000000
+    },
+    {
+      "proveedor": "anthropic",
+      "modelo": "claude-haiku-4-5",
+      "precioEntradaUsdPorMillon": 1,
+      "precioSalidaUsdPorMillon": 5,
+      "modeloDeFacturacion": "token",
+      "tier": "cheap",
+      "contextoTokens": 200000
+    },
+    {
+      "proveedor": "openai",
+      "modelo": "gpt-5.5",
+      "precioEntradaUsdPorMillon": 11.25,
+      "precioSalidaUsdPorMillon": 11.25,
+      "modeloDeFacturacion": "token",
+      "tier": "frontier",
+      "contextoTokens": 922000
+    },
+    {
+      "proveedor": "openai",
+      "modelo": "gpt-5.3-codex",
+      "precioEntradaUsdPorMillon": 4.81,
+      "precioSalidaUsdPorMillon": 4.81,
+      "modeloDeFacturacion": "token",
+      "tier": "balanced",
+      "contextoTokens": 400000
+    },
+    {
+      "proveedor": "google",
+      "modelo": "gemini-3.1-pro",
+      "precioEntradaUsdPorMillon": 4.5,
+      "precioSalidaUsdPorMillon": 4.5,
+      "modeloDeFacturacion": "token",
+      "tier": "frontier",
+      "contextoTokens": 1000000
+    },
+    {
+      "proveedor": "ollama-cloud",
+      "modelo": "deepseek-v4-pro:cloud",
+      "precioEntradaUsdPorMillon": null,
+      "precioSalidaUsdPorMillon": null,
+      "modeloDeFacturacion": "suscripcion",
+      "tier": "frontier",
+      "contextoTokens": 1000000
+    },
+    {
+      "proveedor": "ollama-cloud",
+      "modelo": "qwen3.5:122b-cloud",
+      "precioEntradaUsdPorMillon": null,
+      "precioSalidaUsdPorMillon": null,
+      "modeloDeFacturacion": "suscripcion",
+      "tier": "balanced",
+      "contextoTokens": 200000
+    },
+    {
+      "proveedor": "ollama-cloud",
+      "modelo": "gemma4:26b-cloud",
+      "precioEntradaUsdPorMillon": null,
+      "precioSalidaUsdPorMillon": null,
+      "modeloDeFacturacion": "suscripcion",
+      "tier": "cheap",
+      "contextoTokens": 128000
+    },
+    {
+      "proveedor": "ollama-cloud",
+      "modelo": "qwen3-vl:cloud",
+      "precioEntradaUsdPorMillon": null,
+      "precioSalidaUsdPorMillon": null,
+      "modeloDeFacturacion": "suscripcion",
+      "tier": "balanced",
+      "contextoTokens": 128000
+    },
+    {
+      "proveedor": "ollama-cloud",
+      "modelo": "qwen3-coder-next:cloud",
+      "precioEntradaUsdPorMillon": null,
+      "precioSalidaUsdPorMillon": null,
+      "modeloDeFacturacion": "suscripcion",
+      "tier": "balanced",
+      "contextoTokens": 256000
+    }
+  ]
+}

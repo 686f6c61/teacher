@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="360" viewBox="0 0 1120 360" role="img" aria-labelledby="title desc">
+  <title id="title">Flujo de primer uso de teacher</title>
+  <desc id="desc">Mapa visual en siete pasos: abrir teacher, configurar proveedor, crear asignatura, ingestar temario, comprobar estado, generar materiales y revisar en HTML.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/>
+    </marker>
+    <style>
+      .box { fill: #fff; stroke: #111; stroke-width: 2; rx: 8; }
+      .num { font: 700 18px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111; }
+      .title { font: 700 20px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111; }
+      .text { font: 15px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #222; }
+      .cmd { font: 14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #111; }
+      .line { stroke: #111; stroke-width: 2; marker-end: url(#arrow); }
+      .hint { fill: #f7f7f7; stroke: #111; stroke-width: 1.5; rx: 8; }
+    </style>
+  </defs>
+
+  <rect x="24" y="24" width="1072" height="312" fill="#fff" stroke="#111" stroke-width="2"/>
+
+  <g transform="translate(54 62)">
+    <rect class="box" x="0" y="0" width="132" height="112"/>
+    <text class="num" x="16" y="28">1</text>
+    <text class="title" x="16" y="58">Abrir</text>
+    <text class="cmd" x="16" y="86">teacher</text>
+  </g>
+
+  <line class="line" x1="194" y1="118" x2="244" y2="118"/>
+
+  <g transform="translate(252 62)">
+    <rect class="box" x="0" y="0" width="132" height="112"/>
+    <text class="num" x="16" y="28">2</text>
+    <text class="title" x="16" y="58">Configurar</text>
+    <text class="text" x="16" y="84">Proveedor</text>
+    <text class="text" x="16" y="104">y modelo</text>
+  </g>
+
+  <line class="line" x1="392" y1="118" x2="442" y2="118"/>
+
+  <g transform="translate(450 62)">
+    <rect class="box" x="0" y="0" width="132" height="112"/>
+    <text class="num" x="16" y="28">3</text>
+    <text class="title" x="16" y="58">Asignatura</text>
+    <text class="text" x="16" y="84">ID estable</text>
+    <text class="text" x="16" y="104">y nombre</text>
+  </g>
+
+  <line class="line" x1="590" y1="118" x2="640" y2="118"/>
+
+  <g transform="translate(648 62)">
+    <rect class="box" x="0" y="0" width="132" height="112"/>
+    <text class="num" x="16" y="28">4</text>
+    <text class="title" x="16" y="58">Ingestar</text>
+    <text class="text" x="16" y="84">PDFs o</text>
+    <text class="text" x="16" y="104">carpeta</text>
+  </g>
+
+  <line class="line" x1="788" y1="118" x2="838" y2="118"/>
+
+  <g transform="translate(846 62)">
+    <rect class="box" x="0" y="0" width="132" height="112"/>
+    <text class="num" x="16" y="28">5</text>
+    <text class="title" x="16" y="58">Comprobar</text>
+    <text class="cmd" x="16" y="86">status</text>
+  </g>
+
+  <line class="line" x1="912" y1="182" x2="912" y2="222"/>
+
+  <g transform="translate(780 230)">
+    <rect class="box" x="0" y="0" width="264" height="74"/>
+    <text class="num" x="16" y="28">6</text>
+    <text class="title" x="48" y="28">Crear materiales</text>
+    <text class="text" x="16" y="54">Guión, vocabulario, labs, tests...</text>
+  </g>
+
+  <line class="line" x1="772" y1="267" x2="582" y2="267"/>
+
+  <g transform="translate(318 230)">
+    <rect class="box" x="0" y="0" width="256" height="74"/>
+    <text class="num" x="16" y="28">7</text>
+    <text class="title" x="48" y="28">Revisar en HTML</text>
+    <text class="text" x="16" y="54">Leer, corregir y decidir uso en clase</text>
+  </g>
+
+  <g transform="translate(54 230)">
+    <rect class="hint" x="0" y="0" width="216" height="74"/>
+    <text class="title" x="16" y="28">Regla simple</text>
+    <text class="text" x="16" y="54">Si dudas, vuelve a teacher y escribe 1.</text>
+  </g>
+</svg>
