@@ -3,7 +3,7 @@
  *
  * Extractor de imagenes embebidas en PDFs (fase 10, bloque A1).
  *
- * Usa `pdfjs-dist@4.10.38` (la misma version que el parser textual,
+ * Usa `pdfjs-dist` (la misma version que el parser textual,
  * ver `ingest/parsers/pdf-digital.ts`) para iterar las paginas y leer
  * la lista de operadores. Cuando aparece `OPS.paintImageXObject` (o
  * `paintInlineImageXObject`), resuelve el XObject correspondiente

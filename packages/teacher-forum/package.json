@@ -36,7 +36,7 @@
     "@uni-686f6c61/core": "workspace:*",
     "@uni-686f6c61/teacher-embeddings-router": "workspace:*",
     "@uni-686f6c61/teacher-llm-router": "workspace:*",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "engines": {
     "node": ">=22.0.0 <23"

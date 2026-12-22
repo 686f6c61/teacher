@@ -40,7 +40,7 @@
     "@uni-686f6c61/teacher-graph": "workspace:*",
     "@uni-686f6c61/teacher-rubrics": "workspace:*",
     "yaml": "2.9.0",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@uni-686f6c61/teacher-kb": "workspace:*"
