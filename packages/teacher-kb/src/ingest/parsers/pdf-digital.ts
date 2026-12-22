@@ -1,17 +1,11 @@
 /**
  * @module @uni-686f6c61/teacher-kb/ingest/parsers/pdf-digital
  *
- * Parser de PDFs digitales (HU-29) usando `pdfjs-dist@4.10.38`.
+ * Parser de PDFs digitales (HU-29) usando `pdfjs-dist` 6.x.
  *
- * Nota sobre versionado: se fija la familia 4.x (concretamente 4.10.38)
- * porque pdfjs-dist@5 declara `engines.node: ">=22.13.0 || >=24"` y este
- * monorepo se ejecuta sobre Node 22 LTS
- * (`>=22.0.0 <23`) con
- * `engine-strict=true`. La familia 4.x declara `engines.node: ">=20"` y
- * expone exactamente la misma API que usamos aqui (`getDocument`,
- * `getPage`, `getTextContent`, `legacy/build/pdf.mjs`). Si en el futuro
- * el monorepo certifique otra major de Node, podra subirse a pdfjs-dist@5 sin tocar
- * este parser (ver ADR-013 y F-06).
+ * PDF.js 6 requiere Node 22.13+ o Node 24+. El monorepo se verifica en
+ * la versión de mantenimiento actual de Node 22 LTS. Se conserva la API
+ * `getDocument`, `getPage`, `getTextContent` y el build legacy para Node.
  *
  * Extrae texto pagina a pagina y devuelve una estructura uniforme. No
  * intenta detectar formulas LaTeX ni tablas: esa labor recae en el

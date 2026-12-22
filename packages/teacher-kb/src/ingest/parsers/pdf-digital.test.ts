@@ -21,9 +21,10 @@ import {
 } from './pdf-digital.js';
 
 describe('parsearPdfDigital', () => {
-  it('extrae texto de un PDF mono-pagina', async () => {
+  it('extrae texto de un PDF mono-pagina mediante el backend pdfjs real', async () => {
     const pdf = construirPdfMinimo([['Hola mundo desde un PDF de prueba.']]);
-    const resultado = await parsearPdfDigital(pdf);
+    const resultado = await parsearPdfDigital(pdf, { backend: 'pdfjs' });
+    expect(resultado.parser).toBe('pdfjs');
     expect(resultado.paginas).toHaveLength(1);
     expect(resultado.paginas[0]?.texto).toContain('Hola mundo');
     expect(resultado.paginas[0]?.numero).toBe(1);

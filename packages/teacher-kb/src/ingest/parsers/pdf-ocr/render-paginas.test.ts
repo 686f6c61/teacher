@@ -14,6 +14,7 @@
 
 import { CODIGOS_ERROR, esErrorTipado } from '@uni-686f6c61/core';
 import { describe, expect, it } from 'vitest';
+import { construirPdfMinimo } from '../../../fixtures/pdf-minimo.js';
 import { rasterizarConCanvas, renderPaginasPdf } from './render-paginas.js';
 import type { ImagenPagina } from './tipos.js';
 
@@ -91,6 +92,17 @@ describe('renderPaginasPdf', () => {
     expect(r).toHaveLength(2);
     expect(r[0]?.numero).toBe(1);
     expect(r[0]?.anchura).toBe(100);
+  });
+
+  it('rasteriza un PDF real a PNG con el backend oficial', async () => {
+    const pdf = construirPdfMinimo([['Pagina uno'], ['Pagina dos']]);
+    const r = await renderPaginasPdf(pdf);
+    expect(r.map((p) => p.numero)).toEqual([1, 2]);
+    for (const pagina of r) {
+      expect(pagina.anchura).toBeGreaterThan(0);
+      expect(pagina.altura).toBeGreaterThan(0);
+      expect([...pagina.bytes.slice(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+    }
   });
 
   it('cae con INGEST_PDF_INVALIDO si el renderer oficial recibe un PDF inválido', async () => {

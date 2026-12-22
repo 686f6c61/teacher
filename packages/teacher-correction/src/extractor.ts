@@ -16,7 +16,7 @@
  * (excepción consciente al patrón anti-acoplamiento consolidado en
  * F11-R1/F11-G1):
  *
- *   1. El parser PDF (`pdfjs-dist@4.10.38`) es maquinaria compleja:
+ *   1. El parser PDF (`pdfjs-dist`) es maquinaria compleja:
  *      pesa varios MB, declara `engines.node` específicos, gestiona
  *      cache de fuentes y de la propia biblioteca pdfjs. Inyectar el
  *      parser como callback en cada llamada al CLI obligaría a

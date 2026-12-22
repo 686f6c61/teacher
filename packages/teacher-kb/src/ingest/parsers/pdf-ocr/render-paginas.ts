@@ -9,8 +9,8 @@
  * plataforma no trae binario compatible, se lanza `OCR_LANGDATA_UNAVAILABLE`
  * con un mensaje accionable.
  *
- * Los tests del módulo siempre inyectan un renderer mockeado: no se
- * descarga nada ni se invoca al canvas real desde Vitest.
+ * Los tests verifican la lógica con mocks y la rasterización real de
+ * un PDF sintético, sin descargar recursos de OCR.
  *
  */
 

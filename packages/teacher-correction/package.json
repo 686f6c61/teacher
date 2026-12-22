@@ -37,7 +37,7 @@
     "@uni-686f6c61/teacher-kb": "workspace:*",
     "@uni-686f6c61/teacher-llm-router": "workspace:*",
     "@uni-686f6c61/teacher-rubrics": "workspace:*",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "engines": {
     "node": ">=22.0.0 <23"
